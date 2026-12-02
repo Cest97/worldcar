@@ -14,6 +14,26 @@
   <script src="../assets/js/script.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="WorldCar, inicio">
+      <img class="brand__symbol" src="../assets/images/worldcar-mark.svg" alt="">
+      <span class="brand__name">WORLD<span>CAR</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#sedes">Sedes</a>
+      <a href="#repuestos">Repuestos</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#Contacto">Contacto</a>
+      <button class="navigation__login" type="button" aria-haspopup="dialog" aria-controls="auth-dialog">
+        Login <span aria-hidden="true">↗</span>
+      </button>
+    </nav>
+  </header>
   <main>
     <section class="hero" aria-label="Vehículos destacados">
       <div class="carousel" aria-roledescription="carrusel" aria-label="Selección de vehículos WorldCar">
@@ -68,25 +88,6 @@
           </div>
         </article>
       </div>
-
-      <header class="site-header">
-        <a class="brand" href="#" aria-label="WorldCar, inicio">
-          <img class="brand__symbol" src="../assets/images/worldcar-mark.svg" alt="">
-          <span class="brand__name">WORLD<span>CAR</span></span>
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menú">
-          <span></span>
-          <span></span>
-        </button>
-        <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
-          <a href="#catalogo">Catálogo</a>
-          <a href="#sedes">Sedes</a>
-          <a href="#repuestos">Repuestos</a>
-          <a href="#testimonios">Testimonios</a>
-          <a href="#Contacto">Contacto</a>
-          <a class="navigation__login" href="#login">Login <span aria-hidden="true">↗</span></a>
-        </nav>
-      </header>
 
       <div class="hero__meta" aria-hidden="true">
         <span>Selección curada · Experiencia premium</span>
@@ -541,6 +542,36 @@
       <button class="map-dialog__close" type="button" aria-label="Cerrar mapa">×</button>
     </div>
     <iframe title="Mapa ampliado de la sede" loading="lazy"></iframe>
+  </dialog>
+
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+    <div class="auth-dialog__header">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__line"></span> WorldCar / Cuenta</p>
+        <h2 id="auth-dialog-title">Iniciar sesión</h2>
+      </div>
+      <button class="map-dialog__close auth-dialog__close" type="button" aria-label="Cerrar ventana">×</button>
+    </div>
+    <div class="auth-dialog__switch" role="group" aria-label="Selecciona una opción">
+      <button class="is-active" type="button" data-auth-mode="login" aria-pressed="true">Iniciar sesión</button>
+      <button type="button" data-auth-mode="register" aria-pressed="false">Registrarse</button>
+    </div>
+    <form class="auth-form" data-auth-panel="login" action="#" method="post">
+      <label for="login-username">Usuario</label>
+      <input id="login-username" name="usuario" type="text" autocomplete="username" required>
+      <label for="login-password">Contraseña</label>
+      <input id="login-password" name="contrasena" type="password" autocomplete="current-password" required>
+      <button class="auth-form__submit" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+    </form>
+    <form class="auth-form" data-auth-panel="register" action="#" method="post" hidden>
+      <label for="register-email">Correo electrónico</label>
+      <input id="register-email" name="correo" type="email" autocomplete="email" required>
+      <label for="register-username">Nombre de usuario</label>
+      <input id="register-username" name="usuario" type="text" autocomplete="username" required>
+      <label for="register-password">Contraseña</label>
+      <input id="register-password" name="contrasena" type="password" autocomplete="new-password" required>
+      <button class="auth-form__submit" type="submit">Crear cuenta <span aria-hidden="true">→</span></button>
+    </form>
   </dialog>
 </body>
 </html>

@@ -6,10 +6,26 @@ const currentCounter = document.querySelector(".carousel-progress__current");
 const progressBar = document.querySelector(".carousel-progress__track span");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navigation");
+const siteHeader = document.querySelector(".site-header");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let activeIndex = 0;
 let autoplayTimer;
+let headerHideTimer;
+
+function showSiteHeader() {
+  siteHeader.classList.remove("is-hidden");
+  siteHeader.inert = false;
+  window.clearTimeout(headerHideTimer);
+  headerHideTimer = window.setTimeout(() => {
+    if (siteHeader.contains(document.activeElement)) {
+      return;
+    }
+
+    siteHeader.classList.add("is-hidden");
+    siteHeader.inert = true;
+  }, 2000);
+}
 
 function showSlide(index) {
   activeIndex = (index + slides.length) % slides.length;
@@ -171,6 +187,17 @@ document.addEventListener("visibilitychange", startTestimonialAutoplay);
 reducedMotion.addEventListener("change", startTestimonialAutoplay);
 configureTestimonialCarousel();
 
+window.addEventListener("scroll", showSiteHeader, { passive: true });
+window.addEventListener("pointermove", showSiteHeader, { passive: true });
+window.addEventListener("pointerdown", showSiteHeader, { passive: true });
+window.addEventListener("keydown", showSiteHeader);
+siteHeader.addEventListener("focusin", showSiteHeader);
+siteHeader.addEventListener("focusout", (event) => {
+  if (!siteHeader.contains(event.relatedTarget)) {
+    showSiteHeader();
+  }
+});
+
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -183,6 +210,50 @@ navigation.addEventListener("click", (event) => {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Abrir menú");
     navigation.classList.remove("is-open");
+  }
+});
+
+const authDialog = document.querySelector(".auth-dialog");
+const authOpenButton = document.querySelector(".navigation__login");
+const authModeButtons = Array.from(authDialog.querySelectorAll("[data-auth-mode]"));
+const authPanels = Array.from(authDialog.querySelectorAll("[data-auth-panel]"));
+const authDialogTitle = document.querySelector("#auth-dialog-title");
+
+function setAuthMode(mode) {
+  authDialogTitle.textContent = mode === "login" ? "Iniciar sesión" : "Crear cuenta";
+
+  authModeButtons.forEach((button) => {
+    const isActive = button.dataset.authMode === mode;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+
+  authPanels.forEach((panel) => {
+    panel.hidden = panel.dataset.authPanel !== mode;
+  });
+
+  authDialog.querySelector(`[data-auth-panel="${mode}"] input`).focus();
+}
+
+authOpenButton.addEventListener("click", () => {
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Abrir menú");
+  navigation.classList.remove("is-open");
+  authDialog.showModal();
+  setAuthMode("login");
+});
+
+authModeButtons.forEach((button) => {
+  button.addEventListener("click", () => setAuthMode(button.dataset.authMode));
+});
+
+authDialog.querySelector(".auth-dialog__close").addEventListener("click", () => {
+  authDialog.close();
+});
+
+authDialog.addEventListener("click", (event) => {
+  if (event.target === authDialog) {
+    authDialog.close();
   }
 });
 
